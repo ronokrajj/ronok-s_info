@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's RONOK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #050507;
+            --card: rgba(255, 255, 255, 0.028);
+            --border: rgba(255, 255, 255, 0.06);
+            --gold: #c9a227;
+            --gold-light: #e8c94a;
+            --text: #f3f3f3;
+            --muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: "Outfit", sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 25% 15%, rgba(201, 162, 39, 0.05), transparent 50%),
+                radial-gradient(circle at 75% 85%, rgba(30, 58, 138, 0.05), transparent 50%);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.35rem 8%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(5, 5, 7, 0.85);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.6rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .hero {
+            min-height: 62vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7rem 8% 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.1rem;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3.5rem, 9vw, 6rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 15%, var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .tagline {
+            font-size: 1.18rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            color: var(--muted);
+        }
+
+        section {
+            padding: 5.5rem 8%;
+        }
+
+        #about {
+            padding-top: 2.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            margin-bottom: 3.5rem;
+            font-family: "Playfair Display", serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .about-grid,
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .about-card,
+        .work-card,
+        .hobby-card,
+        .contact-box {
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .about-card {
+            padding: 2.4rem;
+            border-radius: 22px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            color: var(--gold);
+        }
+
+        .about-card p {
+            margin-bottom: 0.85rem;
+            font-size: 1.03rem;
+            color: var(--muted);
+        }
+
+        .highlight,
+        .artist-link {
+            font-weight: 500;
+            color: var(--gold-light);
+        }
+
+        .artist-link {
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .artist-link:hover {
+            border-bottom-color: var(--gold-light);
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.7rem;
+        }
+
+        .hobby-card {
+            padding: 2.1rem;
+            border-radius: 20px;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(201, 162, 39, 0.22);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .hobby-icon,
+        .work-card .icon {
+            margin-bottom: 1.1rem;
+        }
+
+        .hobby-icon {
+            font-size: 1.7rem;
+        }
+
+        .hobby-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.28rem;
+            font-weight: 600;
+        }
+
+        .hobby-card p {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .work-card {
+            padding: 2.6rem 2.2rem;
+            border-radius: 22px;
+            text-align: center;
+        }
+
+        .work-card .icon {
+            font-size: 1.9rem;
+        }
+
+        .work-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .work-card p {
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 3.2rem 2.8rem;
+            border-radius: 26px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            margin-bottom: 2.3rem;
+            font-size: 1.1rem;
+            color: var(--muted);
+        }
+
+        .contact-social {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+        }
+
+        .contact-social a {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            border-radius: 15px;
+            font-size: 1.3rem;
+            text-decoration: none;
+            color: var(--gold);
+            background: rgba(201, 162, 39, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .contact-social a:hover {
+            transform: translateY(-6px);
+            color: #000;
+            background: var(--gold);
+            box-shadow: 0 12px 26px rgba(201, 162, 39, 0.28);
+        }
+
+        footer {
+            padding: 2.3rem 8%;
+            border-top: 1px solid var(--border);
+            font-size: 0.92rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .about-grid,
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 58vh;
+                padding: 6.5rem 6% 1rem;
+            }
+
+            .hero h1 {
+                font-size: 3.4rem;
+            }
+
+            section {
+                padding: 4.5rem 6%;
+            }
+
+            #about {
+                padding-top: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">RONOK</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>It's RONOK</h1>
+            <p class="tagline">Creating my own path, one day at a time.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span> ✨</h2>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Who I Am 🧠</h3>
+                    <p>I'm <span class="highlight">Ronok</span> — someone who values growth, discipline, and staying true to myself. I move quietly but with clear intention.</p>
+                    <p>Whether it's learning something new or handling responsibilities, I believe in showing up every single day.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>How I Move 🔥</h3>
+                    <p>I don’t chase noise. I focus on consistency, self-improvement, and building a life that feels meaningful.</p>
+                    <p>Music, cricket, coding, and gaming keep me balanced and motivated.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <div class="container">
+            <h2 class="section-title">Things I <span>Love</span> 💫</h2>
+
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🏏</div>
+                    <h3>Cricket</h3>
+                    <p>My biggest passion. Proud supporter of <span class="highlight">Team India</span>. Virat Kohli’s intensity inspires me deeply, and I also admire KL Rahul for his class and composure.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">💻</div>
+                    <h3>Coding</h3>
+                    <p>I enjoy building and understanding how things work. Exploring web development and creating small projects keeps me sharp.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎮</div>
+                    <h3>eFootball</h3>
+                    <p>Competitive gaming is pure therapy. Building teams, improving tactics, and grinding ranked matches keeps me focused.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎵</div>
+                    <h3>Music</h3>
+                    <p>
+                        <a href="https://www.youtube.com/watch?v=4NRXx6U8ABQ"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="artist-link">The Weeknd</a>
+                        — <span class="highlight">Blinding Lights</span>,
+                        <a href="https://www.youtube.com/watch?v=LjhCEhWiKXk"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="artist-link">Bruno Mars</a>
+                        — <span class="highlight">Just the Way You Are</span>,
+                        and
+                        <a href="https://www.youtube.com/watch?v=Umqb9KENgmk"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="artist-link">Arijit Singh</a>
+                        — <span class="highlight">Tum Hi Ho</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="container">
+            <h2 class="section-title">Currently <span>Focused</span> 🚀</h2>
+
+            <div class="work-grid">
+                <div class="work-card">
+                    <div class="icon">🎓</div>
+                    <h3>Student</h3>
+                    <p>Balancing academics while continuously learning skills outside the classroom. Growth never stops.</p>
+                </div>
+
+                <div class="work-card">
+                    <div class="icon">✈️</div>
+                    <h3>Telegram</h3>
+                    <p>Actively involved in meaningful work and communities. Managing responsibilities and connecting with the right people.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's <span>Connect</span> 💌</h2>
+
+            <div class="contact-box">
+                <p>If you want to talk, collaborate, or just say hello — feel free to reach out. I’m always open to real conversations.</p>
+
+                <div class="contact-social">
+                    <a href="https://t.me/kl_rahul2008" target="_blank" rel="noopener noreferrer" title="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="mailto:ronokhasanraj@gmail.com" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://instagram.com/ronokkrajj" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com/ronokkrajj" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://x.com/ronokkrajj" target="_blank" rel="noopener noreferrer" title="X">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>It's RONOK</span> • Built with intention</p>
+    </footer>
+</body>
+</html>
